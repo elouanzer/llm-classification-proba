@@ -1,0 +1,162 @@
+id,text,label
+email-0000,"Bonjour,
+Je n'arrive pas à finaliser ma commande, la page de paiement affiche une erreur 500.
+Salutations,
+Hugo Garcia",support_technique
+email-0001,"Madame, Monsieur,
+Comment modifier mon mot de passe ? Je pense qu'il a été compromis.
+Fatima Morel",modification_compte
+email-0002,"Je devais recevoir ma commande avant le 25 février pour un anniversaire, elle est en retard.
+C'est la première fois que cela m'arrive.
+Inès",livraison_retard
+email-0003,"Bonjour,
+Votre mise en demeure m'inquiète : quelles sont les pénalités de retard prévues ?
+Bonne journée,
+Sophie Laurent",facturation_relance
+email-0004,"Bonjour Madame, Monsieur,
+Est-il possible de fusionner mes deux comptes clients ?
+Bien à vous,
+Julien Girard",modification_compte
+email-0005,"Hello,
+Votre mise en demeure m'inquiète : quelles sont les pénalités de retard prévues ?
+Salutations,
+Camille Girard",facturation_relance
+email-0006,"Hello,
+Je ne reçois pas le code de vérification par SMS pour me connecter.
+Merci de traiter ma demande rapidement.
+Merci d'avance,
+Nicolas Garcia",support_technique
+email-0007,"Bonsoir,
+Je n'arrive pas à finaliser ma commande, la page de paiement affiche une erreur 500.
+Bien à vous,
+Thomas Lefebvre",support_technique
+email-0008,"Bonjour,
+Est-ce que je peux ajouter des instructions pour le livreur (code de porte, étage) ?
+Bonne journée,
+Aïcha Fournier",livraison
+email-0009,"Bonjour Madame, Monsieur,
+Cela fait 8 jours que j'attends mon paire de baskets, le suivi n'a pas bougé depuis une semaine.
+Cordialement,
+Sarah Morel",livraison_retard
+email-0010,"Bonjour,
+Mon machine à pain connecté ne se synchronise plus avec l'espace client.
+C'est la première fois que cela m'arrive.
+Merci d'avance,
+Chloé Laurent",support_technique
+email-0011,"Hello,
+J'exerce mon droit de rétractation pour la commande CMD-950389 et demande le remboursement.
+Merci d'avance,
+Hugo Le Gall",remboursement
+email-0012,"Hello,
+Ma facture du mois de octobre indique 120 € alors que mon abonnement Famille coûte normalement 60 €.
+Merci d'avance,
+Inès Laurent",facturation_erreur
+email-0013,"Madame, Monsieur,
+Mon paire de baskets ne fonctionne plus après une semaine, je souhaite un remboursement plutôt qu'un échange.
+Je reste disponible par téléphone si besoin.
+Manon Fournier",remboursement
+email-0014,"Hello,
+Ma facture mentionne deux chaise de bureau alors que je n'en ai commandé qu'un.
+Salutations,
+Manon Martin",facturation_erreur
+email-0015,"Madame, Monsieur,
+Pouvez-vous me rembourser les 29,9 € de ma commande annulée CMD-986438 ?
+Bonne journée,
+Inès",remboursement
+email-0016,"Hello,
+Le délai de livraison annoncé est largement dépassé pour la commande CMD-131208.
+Je reste disponible par téléphone si besoin.
+Cordialement,
+Océane Lefebvre",livraison_retard
+email-0017,"Madame, Monsieur,
+J'ai été débité deux fois de 42,5 € pour la commande CMD-134283. Pouvez-vous corriger ?
+Dans l'attente de votre réponse,
+Pierre Bernard",facturation_erreur
+email-0018,"Hello,
+Merci de procéder à la clôture de mon compte et de supprimer mes données.
+Cordialement,
+Nathalie Benali",resiliation
+email-0019,"Bonjour,
+Je souhaite résilier mon abonnement Premium à la fin du mois.
+Merci de traiter ma demande rapidement.
+Dans l'attente de votre réponse,
+Antoine Durand",resiliation
+email-0020,"Bonjour,
+Le colis est indiqué « en cours d'acheminement » depuis 10 jours, que se passe-t-il ?
+Dans l'attente de votre réponse,
+Sarah",livraison_retard
+email-0021,"Bonjour,
+Suite à la hausse de prix, je résilie mon abonnement Famille.
+Je reste disponible par téléphone si besoin.
+Bien à vous,
+Océane Benali",resiliation
+email-0022,"Madame, Monsieur,
+Je devais recevoir ma commande avant le 13 mars pour un anniversaire, elle est en retard.
+Je reste disponible par téléphone si besoin.
+Lucas Durand",livraison_retard
+email-0023,"Bonjour Madame, Monsieur,
+Suite à votre deuxième relance, je vous informe que le virement de 79,99 € a été fait ce matin.
+Merci de votre retour rapide.
+Aïcha Roux",facturation_relance
+email-0024,"Suite à cette nouvelle erreur de facturation, je souhaite résilier mon offre Essentiel.
+Léa",resiliation
+email-0025,"Le livreur dit être passé mais je n'ai rien reçu, et le suivi indique « livré ». 
+J'ai déjà appelé le service client sans succès.
+Merci de votre retour rapide.
+Sophie Moreau",livraison
+email-0026,"Bonjour Madame, Monsieur,
+Comment suivre la livraison de mon paire de baskets ? Je n'ai pas reçu de numéro de suivi.
+Merci de traiter ma demande rapidement.
+Bien à vous,
+Nicolas Lefebvre",livraison
+email-0027,"Bonjour,
+Il y a une erreur sur ma facture F2025-8807 : des frais de 15,99 € que je ne reconnais pas.
+Nicolas Girard",facturation_erreur
+email-0028,"Hello,
+Je me suis marié(e) et souhaite mettre à jour mon nom de famille.
+Cordialement,
+Thomas Morel",modification_compte
+email-0029,"Bonjour,
+Votre mise en demeure m'inquiète : quelles sont les pénalités de retard prévues ?
+Léa Durand",facturation_relance
+email-0030,"Bonjour,
+Pouvez-vous mettre à jour mon numéro de téléphone ? Le nouveau est le 06 35 18 98 58.
+Merci d'avance,
+Manon Benali",modification_compte
+email-0031,"Bonjour Madame, Monsieur,
+Le paiement par carte est refusé sur l'application mobile alors que ma carte fonctionne ailleurs.
+Merci d'avance,
+Thomas Morel",support_technique
+email-0032,"Hello,
+Je n'utilise plus votre service, je veux me désabonner définitivement.
+Bien à vous,
+Thomas",resiliation
+email-0033,"Bonsoir,
+Est-il possible de mettre en place un échéancier pour les 149 € que je dois ?
+Bien à vous,
+Aïcha Girard",facturation_relance
+email-0036,"Bonjour,
+Je me suis marié(e) et souhaite mettre à jour mon nom de famille.
+Je suis client depuis plusieurs années.
+Dans l'attente de votre réponse,
+Thomas Mercier",modification_compte
+email-0037,"Bonjour Madame, Monsieur,
+Il y a une erreur sur ma facture F2026-6123 : des frais de 29,98 € que je ne reconnais pas.
+Merci d'avance,
+Lucas Morel",facturation_erreur
+email-0042,"Hello,
+Le remboursement reçu est de 63,75 € au lieu de 42,5 €, il manque une partie.
+Salutations,
+Pierre Girard",remboursement
+email-0043,"bonsoir,
+la livraison express est-elle disponible pour la commande cmd-223264 ?
+salutations,
+émilie bonnet",livraison
+email-0044,"Bonjour Madame, Monsieur,
+Où en est ma commande CMD-104487 ? Je n'ai pas d'informations sur sa livraison.
+Gaëlle Girard",livraison
+email-0050,"Bonjour,
+J'ai renvoyé la commande CMD-490559 il y a 10 jours et je n'ai toujours pas été remboursé.
+Merci de traiter ma demande rapidement.
+Merci de votre retour rapide.
+Antoine Garcia",remboursement

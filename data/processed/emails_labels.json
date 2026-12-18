@@ -1,0 +1,45 @@
+{
+  "task_description": "Classify the customer e-mail (written in French) into exactly one category, according to the main request of the customer.",
+  "labels": [
+    {
+      "slug": "facturation_erreur",
+      "display_name": "Erreur de facturation",
+      "description": "The invoice or the amount charged is wrong (double charge, wrong price, unknown fee)."
+    },
+    {
+      "slug": "facturation_relance",
+      "display_name": "Relance / impayé",
+      "description": "Payment reminders, unpaid invoices, payment deadlines or payment plans."
+    },
+    {
+      "slug": "livraison",
+      "display_name": "Livraison",
+      "description": "Questions about delivery: tracking, delivery address, options, pick-up point (no complaint about a delay)."
+    },
+    {
+      "slug": "livraison_retard",
+      "display_name": "Retard de livraison",
+      "description": "The parcel is late or has not arrived by the announced date."
+    },
+    {
+      "slug": "remboursement",
+      "display_name": "Remboursement",
+      "description": "Refund or return request, or follow-up of a refund."
+    },
+    {
+      "slug": "resiliation",
+      "display_name": "Résiliation",
+      "description": "The customer wants to cancel a subscription or close the account."
+    },
+    {
+      "slug": "support_technique",
+      "display_name": "Support technique",
+      "description": "Technical problem with the website, the mobile app, a device or the service."
+    },
+    {
+      "slug": "modification_compte",
+      "display_name": "Modification du compte",
+      "description": "Change of personal data: e-mail, phone, postal address, password, bank details."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+[project]
+name = "llm-classification-proba"
+version = "0.1.0"
+description = "Single-label text classification with an OpenAI-compatible LLM and a reliable P(predicted class | allowed classes)."
+readme = "README.md"
+authors = [
+    { name = "elouanzer", email = "127297713+elouanzer@users.noreply.github.com" }
+]
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "openai>=1.40",
+    "pandas>=2.2",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "scikit-learn>=1.4",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+# Only needed by FullScoringStrategy (tokenizer + chat template of the served model).
+full-scoring = [
+    "transformers>=4.40",
+]
+
+[project.scripts]
+llm-proba = "llm_classification_proba.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "mypy>=2.5.0",
+    "nbconvert>=7.18.0",
+    "nbformat>=5.11.1",
+    "pandas-stubs>=3.1.2.261202",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
+
+# --------------------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-include = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "B", "UP", "SIM", "RUF", "N", "C4", "PT", "RET", "ARG", "PL", "T20", "D",
+]
+ignore = [
+    "PLR0913",  # many keyword arguments are fine for config-like call sites
+    "PLR2004",  # magic values in comparisons
+    "D105", "D107",  # magic methods / __init__ docstrings
+    "D203", "D213",  # incompatible with D211 / D212
+    "PLR0917",  # Typer commands take many (keyword) parameters
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "PLR2004", "ARG"]
+"scripts/**" = ["T20"]
+"scripts/generate_dataset.py" = ["T20", "E501"]  # French e-mail templates
+"notebooks/**" = ["D", "T20", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["llm_classification_proba"]
+known-local-folder = ["conftest", "fake_server"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+# --------------------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "transformers.*"]
+ignore_missing_imports = true
+
+# --------------------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --cov=llm_classification_proba --cov-report=term-missing"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["error::DeprecationWarning:llm_classification_proba.*"]
+
+[tool.coverage.run]
+branch = true
+source = ["llm_classification_proba"]

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Tooling caches
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# LLM response cache
+.cache/
+
+# Data: only the small sample and the label definitions are versioned
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/emails_sample.csv
+!data/processed/emails_labels.json
+
+# Generated reports
+reports/*
+!reports/.gitkeep
+
+# OS
+.DS_Store
