@@ -35,6 +35,7 @@ Prediction(label="livraison_retard", label_display="Retard de livraison", probab
 8. [Plugging in another dataset](#plugging-in-another-dataset)
 9. [Limitations](#limitations)
 10. [Development](#development)
+11. [License](#license)
 
 ---
 
@@ -396,3 +397,7 @@ Added compared to the initial layout: `exceptions.py` (explicit error types), `p
 `report.py` and `plots.py` (keep the CLI and notebooks thin), `synthetic.py` (server-free
 responses shared by tests and notebooks), `logging_utils.py`, and tests for data loading and
 the CLI.
+
+## License
+
+Released under the [MIT License](LICENSE).

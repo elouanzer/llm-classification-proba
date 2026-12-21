@@ -6,7 +6,8 @@ readme = "README.md"
 authors = [
     { name = "elouanzer", email = "127297713+elouanzer@users.noreply.github.com" }
 ]
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "matplotlib>=3.8",
