@@ -31,9 +31,10 @@ Prediction(label="livraison_retard", label_display="Retard de livraison", probab
 4. [Command line](#command-line)
 5. [Python API](#python-api)
 6. [Dataset, evaluation and calibration](#dataset-evaluation-and-calibration)
-7. [Plugging in another dataset](#plugging-in-another-dataset)
-8. [Limitations](#limitations)
-9. [Development](#development)
+7. [Free local test with Ollama (Docker)](#free-local-test-with-ollama-docker)
+8. [Plugging in another dataset](#plugging-in-another-dataset)
+9. [Limitations](#limitations)
+10. [Development](#development)
 
 ---
 
@@ -265,7 +266,42 @@ Notebooks (they import the package and run top to bottom, offline by default):
 * `02_logprobs_inspection.ipynb` — tokens, alternatives, masked vs raw, the closing quote,
   mixed JSON/label tokens (synthetic responses, or your server with `USE_SERVER = True`);
 * `03_calibration_and_selective_prediction.ipynb` — uses `reports/predictions.csv` if present,
-  otherwise clearly-labelled simulated predictions.
+  otherwise clearly-labelled simulated predictions;
+* `04_ollama_logprobs_check.ipynb` — **live** run against a local Ollama server (see below):
+  raw tokens, label probability, raw / masked / one-hot diagnosis, confidence on the sample.
+
+## Free local test with Ollama (Docker)
+
+`compose.yaml` starts [Ollama](https://ollama.com) with its OpenAI-compatible API and pulls a
+small model, so the whole method can be tried on a real model without any paid API or GPU:
+
+```bash
+docker compose up -d                  # http://localhost:11435/v1, pulls gemma3:1b (~800 MB)
+docker compose logs -f ollama-pull    # wait for "success"
+uv run jupyter lab notebooks/04_ollama_logprobs_check.ipynb
+```
+
+The CLI works against it too:
+
+```bash
+export LLM_BASE_URL=http://localhost:11435/v1 LLM_API_KEY=ollama LLM_MODEL=gemma3:1b
+uv run llm-proba probe
+uv run llm-proba predict --labels data/processed/emails_labels.json --text "Mon colis n'est pas arrivé."
+```
+
+* `OLLAMA_PORT` (default 11435, to avoid a native Ollama on 11434), `OLLAMA_MODEL` (default
+  `gemma3:1b`) and `OLLAMA_IMAGE_TAG` (default `latest`) override the defaults.
+* On macOS, containers have no access to the Apple GPU: the model runs on CPU (about 1–2 s per
+  e-mail for a 1B model). A native Ollama install is faster; point `OLLAMA_BASE_URL` at it.
+* Observed behaviour (Ollama 0.40, `gemma3:1b`): structured outputs and `logprobs` work
+  together, and the logprobs are **raw** (computed before the grammar mask). For example, the
+  scaffolding token `{"` can have a probability far below 1, and in
+  `{"label": "remboursement"}` the token `bour` has a raw probability of 0.41 because the
+  unconstrained model preferred ` remboursement` (with a leading space, invalid here): the raw
+  product gives 0.40, the renormalized probability 0.99. `extra_body` options and
+  `prompt_logprobs` are not supported, so `FullScoringStrategy` is unavailable.
+* A 1B model is a weak, overconfident classifier (about 50 % accuracy on the sample): the
+  setup is meant to exercise the method, not to measure what a production model achieves.
 
 ## Plugging in another dataset
 
@@ -323,6 +359,7 @@ uv run llm-proba evaluate --data my_tickets.csv --text-column body --label-colum
 
 ```bash
 uv run pytest                 # unit + end-to-end tests (fake OpenAI-compatible server, no GPU)
+docker compose up -d          # optional: local Ollama for notebook 04 (see above)
 uv run ruff check . && uv run ruff format --check .
 uv run mypy                   # strict, on src/
 uv run pre-commit install     # ruff, mypy, nbstripout, hygiene hooks

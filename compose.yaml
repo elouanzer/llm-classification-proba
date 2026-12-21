@@ -1,0 +1,46 @@
+# Local Ollama server exposing an OpenAI-compatible API, used by
+# notebooks/04_ollama_logprobs_check.ipynb to test the method without any paid API.
+#
+#   docker compose up -d          # start the server and pull the model (first run: a few minutes)
+#   docker compose logs -f ollama-pull
+#   docker compose down           # stop (add -v to also delete the downloaded models)
+#
+# The API is then served at http://localhost:${OLLAMA_PORT}/v1 (default port 11435, so that it
+# does not clash with a native Ollama listening on 11434).
+#
+# Note for macOS: containers cannot use the Apple GPU (Metal), so the model runs on CPU. A small
+# model (1-2B parameters) answers in about a second; a native Ollama install is faster.
+
+name: llm-proba-ollama
+
+x-ollama-image: &ollama-image ollama/ollama:${OLLAMA_IMAGE_TAG:-latest}
+
+services:
+  ollama:
+    image: *ollama-image
+    ports:
+      - "${OLLAMA_PORT:-11435}:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: 30m
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # One-shot job: downloads the model into the shared volume, then exits.
+  ollama-pull:
+    image: *ollama-image
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-gemma3:1b}"]
+    restart: "no"
+
+volumes:
+  ollama-models:
